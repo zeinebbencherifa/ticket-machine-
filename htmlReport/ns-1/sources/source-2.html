@@ -1,0 +1,210 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > TicketMachine</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">ticketmachine</a>
+</div>
+
+<h1>Coverage Summary for Class: TicketMachine (ticketmachine)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TicketMachine</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (27/27)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package ticketmachine;
+&nbsp;
+&nbsp;/**
+&nbsp; * TicketMachine models a naive ticket machine that issues flat-fare tickets. The price of a ticket is specified via the
+&nbsp; * constructor. It is a naive machine in the sense that it trusts its users to insert enough money before trying to print a
+&nbsp; * ticket. It also assumes that users enter sensible amounts.
+&nbsp; *
+&nbsp; * @author David J. Barnes and Michael Kolling
+&nbsp; * @version 2006.03.30
+&nbsp; */
+&nbsp;public class TicketMachine {
+&nbsp;	// The price of a ticket from this machine.
+&nbsp;	private final int price;
+&nbsp;	// The amount of money entered by a customer so far.
+&nbsp;	private int balance;
+&nbsp;	// The total amount of money collected by this machine.
+&nbsp;	private int total;
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Create a machine that issues tickets of the given price.
+&nbsp;	 *
+&nbsp;	 * @param ticketCost the price of a ticket, &gt;=0
+&nbsp;	 */
+<b class="fc">&nbsp;	public TicketMachine(int ticketCost) {</b>
+&nbsp;		// Test de validité du paramètre
+<b class="fc">&nbsp;		if (ticketCost &lt;= 0) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;Ticket price must be positive&quot;);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		price = ticketCost;</b>
+<b class="fc">&nbsp;		balance = 0;</b>
+<b class="fc">&nbsp;		total = 0;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Return the price of a ticket.
+&nbsp;	 *
+&nbsp;	 * @return the price of tickets for this machine
+&nbsp;	 */
+&nbsp;	public int getPrice() {
+<b class="fc">&nbsp;		return price;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Return the total amount collected by the machine.
+&nbsp;	 *
+&nbsp;	 * @return the total amount collected by the machine.
+&nbsp;	 */
+&nbsp;	public int getTotal() {
+<b class="fc">&nbsp;		return total;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * @return the amount of money already inserted for the next ticket.
+&nbsp;	 */
+&nbsp;	public int getBalance() {
+<b class="fc">&nbsp;		return balance;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Receive an amount of money in cents from a customer.
+&nbsp;	 *
+&nbsp;	 * @param amount the amount inserted, in cents (positive)
+&nbsp;	 * @throws IllegalArgumentException if amount is not positive
+&nbsp;	 */
+&nbsp;	public void insertMoney(int amount) {
+<b class="fc">&nbsp;		if (amount &lt;= 0) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;Amount must be positive&quot;);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		balance = balance + amount;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	public int refund() {
+<b class="fc">&nbsp;		int refunded = balance;</b>
+<b class="fc">&nbsp;		balance = 0;</b>
+<b class="fc">&nbsp;		System.out.println(&quot;Je vous rends : &quot; + refunded + &quot; centimes&quot;);</b>
+<b class="fc">&nbsp;		return refunded;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	public boolean printTicket() {
+<b class="fc">&nbsp;		if (balance &lt; price) {</b>
+<b class="fc">&nbsp;			return false;</b>
+&nbsp;		}
+<b class="fc">&nbsp;		System.out.println(&quot;##################&quot;);</b>
+<b class="fc">&nbsp;		System.out.println(&quot;# The BlueJ Line&quot;);</b>
+<b class="fc">&nbsp;		System.out.println(&quot;# Ticket&quot;);</b>
+<b class="fc">&nbsp;		System.out.println(&quot;# &quot; + price + &quot; cents.&quot;);</b>
+<b class="fc">&nbsp;		System.out.println(&quot;##################&quot;);</b>
+<b class="fc">&nbsp;		System.out.println();</b>
+&nbsp;
+<b class="fc">&nbsp;		balance -= price;</b>
+<b class="fc">&nbsp;		total += price;</b>
+<b class="fc">&nbsp;		return true;</b>
+&nbsp;	}
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 09:59</div>
+</div>
+</body>
+</html>
